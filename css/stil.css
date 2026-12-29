@@ -60,3 +60,12 @@ dl{margin:4px 0 0}dt{font-weight:600;color:var(--akzent);margin-top:10px}dd{marg
 #melder{position:fixed;left:50%;bottom:calc(var(--fuss) + 18px);transform:translateX(-50%);background:#fff;color:#111;border-radius:8px;padding:0 14px;z-index:25;max-width:90%}#melder:not(:empty){padding:8px 14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,#seite,#leiste,#stern,figcaption button{display:none!important}}
+/* Handbuch-Ansicht */
+.knopf{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--linie);border-radius:8px;background:var(--karte);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
+.knopf:hover{border-color:#6a7484}.knopf.haupt{background:var(--akzent);border-color:var(--akzent);color:#14161a}
+.knopf input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.knopf:focus-within{outline:2px solid var(--akzent);outline-offset:2px}
+.hb header .knopf{min-height:38px;padding:0 12px;font-size:15px}.hb header button{width:42px;padding:0;font-size:20px;margin-left:6px}
+.hb main{max-width:960px}#einrichten{max-width:620px}#einrichten ol{padding-left:22px}#einrichten li{margin:0 0 22px}#einrichten li p{margin:0 0 10px}
+#meldung:empty{display:none}#blatt{overflow:auto}#bild{display:block;margin:0 auto;background:#fff}#weg{margin-top:28px}
+#blaettern{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--linie)}
+#blaettern label{white-space:nowrap}#nr{width:66px;text-align:center;padding:0 4px;font-size:16px;appearance:textfield;-moz-appearance:textfield}#nr::-webkit-inner-spin-button{appearance:none}

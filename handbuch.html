@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Handbuch – LS9-16 Doku</title>
+<link rel="stylesheet" href="css/stil.css?v=c97bdfbf">
+</head>
+<body class="hb">
+<header>
+  <a class="knopf" href="index.html">Zur Doku</a>
+  <span class="marke">Handbuch</span>
+  <span id="zoom" hidden><button id="kleiner" type="button" aria-label="Verkleinern">−</button><button id="groesser" type="button" aria-label="Vergrößern">+</button></span>
+</header>
+<main id="inhalt">
+  <section id="einrichten" hidden>
+    <h1>PDF einmal hinzufügen</h1>
+    <p>Danach öffnet jeder Seitenlink der Doku direkt die passende Seite im PDF, auch ohne Internet.</p>
+    <ol>
+      <li><p>Das deutsche Handbuch bei Yamaha herunterladen. Öffnet sich das PDF nur, tippe dort auf das Download-Symbol.</p>
+        <a class="knopf" id="laden" target="_blank" rel="noopener">PDF bei Yamaha öffnen</a></li>
+      <li><p>Hierher zurückkommen und die Datei <b>ls9_de_om_j0.pdf</b> auswählen. Sie liegt meist unter Downloads.</p>
+        <label class="knopf haupt">PDF auswählen<input id="datei" type="file" accept="application/pdf,.pdf"></label></li>
+    </ol>
+    <p class="leise">Die Datei bleibt in diesem Browser auf deinem Gerät und wird nirgends hochgeladen.</p>
+  </section>
+  <p id="meldung" role="status"></p>
+  <div id="blatt" hidden><canvas id="bild" role="img"></canvas></div>
+  <p id="weg" hidden><button id="entfernen" type="button">Gespeichertes PDF entfernen</button></p>
+</main>
+<div id="blaettern" hidden>
+  <button id="vor" type="button">Zurück</button>
+  <label>Seite <input id="nr" type="number" inputmode="numeric" min="1"> <span id="von"></span></label>
+  <button id="nach" type="button">Weiter</button>
+</div>
+<script src="js/pdfjs/pdf.min.js?v=978fd1b2"></script>
+<script src="js/handbuch.js?v=f205b1de"></script>
+</body>
+</html>

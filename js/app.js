@@ -2,10 +2,10 @@
 'use strict';
 const $ = i => document.getElementById(i);
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Handbuch: Einzelseiten als Webseite (ManualsLib, gleiche Seitenzahlen), das ganze PDF bei Yamaha */
-const HANDBUCH = 'https://www.manualslib.de/manual/11741/Yamaha-Ls9-16.html', PDF = 'https://data.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf';
+/* Handbuch: Einzelseiten zeigt handbuch.html aus dem PDF des Nutzers, das Original liegt bei Yamaha */
+const PDF = 'https://data.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf';
 const extern = (url, text, label) => `<a href="${url}" target="_blank" rel="noopener"${label ? ` aria-label="${label}"` : ''}>${text}</a>`;
-const seiten = s => String(s).replace(/\d+/g, n => extern(`${HANDBUCH}?page=${n}#manual`, n, `Handbuch Seite ${n}, neuer Tab`));
+const seiten = s => String(s).replace(/\d+/g, n => extern(`handbuch.html?seite=${n}`, n, `Handbuch Seite ${n}, neuer Tab`));
 const ohne = s => String(s || '').replace(/<[^>]+>/g, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -78,7 +78,7 @@ function zeige(n, fokus) {
     $('pfad').textContent = `${pf} · ${ohne(f.a.t)} · Schritt ${f.i + 1} von ${f.n}`; $('titel').innerHTML = x.t;
     $('figPult').hidden = !x.k.length; $('figSchirm').hidden = !x.v; $('schirmTitel').textContent = x.sch ? 'Schaubild' : 'Display'; $('schirmInfo').hidden = !!x.sch; $('schirm').classList.toggle('schema', !!x.sch);
     feldSetzen('tun', 'tunT', x.tun); feldSetzen('sehen', 'sehenT', x.sehen); $('sehenT').textContent = x.sch ? 'Erklärung' : x.v ? 'Im Display' : 'Wofür'; feldSetzen('setz', 'setzT', x.setz); feldSetzen('warn', null, x.warn); feldSetzen('tipp', null, x.tipp);
-    const s = x.s || f.a.seite || f.k.s; $('quelle').innerHTML = s ? `Im Handbuch: Seite ${seiten(s)} · ${extern(PDF, 'ganzes PDF bei Yamaha')}` : '';
+    const s = x.s || f.a.seite || f.k.s; $('quelle').innerHTML = s ? `Im Handbuch-PDF: Seite ${seiten(s)}` : '';
     $('abTitel').innerHTML = f.a.t; $('schritte').innerHTML = f.a.s.map((q, i) => `<li><a href="#${f.k.id}/${f.a.id}/${i + 1}" ${i === f.i ? 'aria-current="step"' : ''}>${q.t}</a></li>`).join('');
     beschriften({ ...(f.a.p || {}), ...(x.p || {}) });
   }

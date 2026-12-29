@@ -32,6 +32,8 @@ Lesezeichen liegen im Browser (localStorage). Für ein anderes Gerät: exportier
 | `js/zeichnen.js` | Bedienfeld und Zeichenbausteine (SVG) |
 | `js/anzeigen1.js` bis `anzeigen3.js` | die Displaymenüs |
 | `js/kapitel/` | Texte und Schritte je Kapitel |
+| `handbuch.html`, `js/handbuch.js` | Ansicht für das Handbuch-PDF |
+| `js/pdfjs/` | PDF.js 3.11.174 von Mozilla (Apache-Lizenz 2.0) |
 | `js/app.js` | Navigation, Animation, Suche, Lesezeichen |
 | `tools/pruefen.py` | automatische Prüfung im Browser |
 
@@ -49,7 +51,7 @@ Prüfen nach Änderungen: `pip install playwright && playwright install chromium
 ## Grenzen
 
 - Die Menüs sind nach den Abbildungen der [Bedienungsanleitung LS9-16/32](https://data.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf) nachgezeichnet, nicht am Gerät abfotografiert. Details können je nach Firmware abweichen.
-- Die Seitenlinks bei jedem Schritt öffnen die Handbuchseite bei [ManualsLib](https://www.manualslib.de/manual/11741/Yamaha-Ls9-16.html) in einem neuen Tab. Das PDF selbst gehört Yamaha und liegt deshalb nicht in diesem Repository.
+- Das Handbuch-PDF gehört Yamaha und liegt deshalb nicht in diesem Repository. Du lädst es einmal bei Yamaha herunter und wählst es in `handbuch.html` aus. Es bleibt dann in deinem Browser, und die Seitenlinks bei jedem Schritt öffnen die passende PDF-Seite.
 - Nichts davon wurde an einem echten Pult getestet.
 - Wo das Handbuch ein Fenster nicht zeigt, steht das beim Schritt dabei, zum Beispiel beim SEND-Fenster des STEREO-Kanals.
 - Die langen Tabellen aus dem Anhang (Presets, Effektparameter, NRPN, MIDI-Format) sind nicht enthalten.
@@ -57,4 +59,4 @@ Prüfen nach Änderungen: `pip install playwright && playwright install chromium
 ## Rechtliches
 
 Inoffizielles Projekt ohne Verbindung zu Yamaha. „Yamaha“ und Produktnamen gehören ihren Inhabern. Texte und Zeichnungen sind eigene Arbeit, es sind keine Seiten oder Bilder aus dem Handbuch enthalten.
-Schriften: Barlow und VT323 unter der SIL Open Font License, siehe `fonts/`.
+Schriften: Barlow und VT323 unter der SIL Open Font License, siehe `fonts/`. PDF-Anzeige: PDF.js unter der Apache-Lizenz 2.0, siehe `js/pdfjs/`.
