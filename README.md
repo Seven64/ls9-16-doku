@@ -10,7 +10,9 @@ Jeder Schritt zeigt das nachgezeichnete Bedienfeld mit der Taste, die du drücks
 
 ## Öffnen
 
-Repository herunterladen (Code → Download ZIP), entpacken und `index.html` im Browser öffnen.
+**Online:** <https://seven64.github.io/ls9-16-doku/>
+
+**Offline:** Repository herunterladen (Code → Download ZIP), entpacken und `index.html` im Browser öffnen.
 
 Auf einem eigenen Webserver reicht es, den Ordner abzulegen. Es gibt keinen Build-Schritt und keine Serverlogik.
 
