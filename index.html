@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Animierte Schritt-für-Schritt-Doku zum Digitalmischpult LS9-16: alle Kapitel, nachgezeichnetes Bedienfeld und Menüs, Suche und Lesezeichen.">
+<title>LS9-16 Doku</title>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header>
+  <button id="menue" aria-controls="seite" aria-expanded="false">Kapitel</button>
+  <a class="marke" href="#start">LS9-16 Doku</a>
+  <button id="lzListe" aria-controls="seite">Lesezeichen <span id="lzZahl"></span></button>
+</header>
+<div id="huelle">
+<aside id="seite" aria-label="Navigation">
+  <div class="reiter" role="tablist">
+    <button role="tab" id="tabK" aria-controls="listeK" aria-selected="true">Kapitel</button>
+    <button role="tab" id="tabL" aria-controls="listeL" aria-selected="false">Lesezeichen</button>
+  </div>
+  <label class="suche"><span>Suche</span><input id="suche" type="search" placeholder="z. B. Phantom, Matrix, Szene" autocomplete="off"></label>
+  <div id="treffer" aria-live="polite" hidden></div>
+  <nav id="listeK" role="tabpanel" aria-labelledby="tabK"></nav>
+  <div id="listeL" role="tabpanel" aria-labelledby="tabL" hidden></div>
+</aside>
+<main id="inhalt" tabindex="-1">
+  <section id="start"></section>
+  <article id="schrittseite" hidden>
+    <p class="pfad" id="pfad"></p>
+    <div class="titelzeile"><h1 id="titel"></h1><button id="stern" aria-pressed="false"></button></div>
+    <div class="spalten">
+      <div class="bilder">
+        <figure id="figPult"><figcaption><span>Pult: <b id="wo"></b></span><button id="ganz" aria-pressed="false">Ganzes Pult</button></figcaption>
+        <svg id="pult" viewBox="0 0 1000 640" role="img" aria-label="Bedienfeld, die nächste Taste ist markiert"></svg></figure>
+        <figure id="figSchirm"><figcaption><span id="schirmTitel">Display</span><span id="schirmInfo">Lila Rahmen = Cursor</span></figcaption>
+        <svg id="schirm" viewBox="0 0 564 424" role="img" aria-label="Displayinhalt"></svg></figure>
+      </div>
+      <div class="text">
+        <dl><dt id="tunT">Am Pult</dt><dd id="tun"></dd><dt id="sehenT">Im Display</dt><dd id="sehen"></dd><dt id="setzT">Einstellen</dt><dd id="setz"></dd></dl>
+        <p id="warn" class="warn" hidden></p><p id="tipp" class="tipp" hidden></p>
+        <p id="quelle" class="leise"></p>
+        <h2 id="abTitel"></h2><ol id="schritte"></ol>
+      </div>
+    </div>
+  </article>
+  <article id="textseite" hidden><p class="pfad" id="pfad2"></p><div class="titelzeile"><h1 id="titel2"></h1><button id="stern2" aria-pressed="false"></button></div><div id="html"></div></article>
+</main>
+</div>
+<div id="leiste"><button id="zurueck">Zurück</button><button id="auto">Abspielen</button><button id="weiter">Weiter</button></div>
+<div id="melder" role="status" aria-live="polite"></div>
+<script src="js/zeichnen.js"></script>
+<script src="js/anzeigen1.js"></script>
+<script src="js/anzeigen2.js"></script>
+<script src="js/anzeigen3.js"></script>
+<script src="js/kapitel/hilfen.js"></script>
+<script src="js/kapitel/k01-04.js"></script>
+<script src="js/kapitel/k05-08.js"></script>
+<script src="js/kapitel/k09-12.js"></script>
+<script src="js/kapitel/k13-16.js"></script>
+<script src="js/kapitel/k17-18.js"></script>
+<script src="js/kapitel/k19-20.js"></script>
+<script src="js/kapitel/praxis-anhang.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
