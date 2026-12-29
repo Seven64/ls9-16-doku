@@ -2,7 +2,10 @@
 'use strict';
 const $ = i => document.getElementById(i);
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PDF = 'https://ch.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf';
+/* Handbuch: Einzelseiten als Webseite (ManualsLib, gleiche Seitenzahlen), das ganze PDF bei Yamaha */
+const HANDBUCH = 'https://www.manualslib.de/manual/11741/Yamaha-Ls9-16.html', PDF = 'https://data.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf';
+const extern = (url, text, label) => `<a href="${url}" target="_blank" rel="noopener"${label ? ` aria-label="${label}"` : ''}>${text}</a>`;
+const seiten = s => String(s).replace(/\d+/g, n => extern(`${HANDBUCH}?page=${n}#manual`, n, `Handbuch Seite ${n}, neuer Tab`));
 const ohne = s => String(s || '').replace(/<[^>]+>/g, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -63,7 +66,7 @@ $('stern').onclick = $('stern2').onclick = merken;
 const feldSetzen = (id, kopfId, html) => { $(id).innerHTML = html || ''; $(id).hidden = !html; if (kopfId) $(kopfId).hidden = !html; };
 function startseite() {
   const z = D.zuletzt && FLACH[NACH[D.zuletzt]];
-  $('start').innerHTML = `<h1>LS9-16: alle Kapitel, Schritt für Schritt</h1><p>${FLACH.filter(f => !f.x.html).length} animierte Schritte. Jeder zeigt, was du am Pult drückst, was im Display erscheint und was du einstellst.</p><div class="knoepfe">${z ? `<a href="#${z.adr}">Weiter bei: ${z.x.t}</a>` : `<a href="#${FLACH[0].adr}">Mit Kapitel 1 anfangen</a>`}</div><ul class="kacheln">${KAPITEL.map(k => `<li><a href="#${k.id}/${k.ab[0].id}/1"><b>${k.nr ? k.nr + '. ' : ''}${k.titel}</b><span>${k.info}</span></a></li>`).join('')}</ul><p class="leise">Inoffizielle Doku. Bedienfeld und Menüs sind nach der <a href="${PDF}">Bedienungsanleitung LS9-16/32</a> nachgezeichnet, die Texte sind eigene Formulierungen. Details können am Gerät und je nach Firmware abweichen.</p>`;
+  $('start').innerHTML = `<h1>LS9-16: alle Kapitel, Schritt für Schritt</h1><p>${FLACH.filter(f => !f.x.html).length} animierte Schritte. Jeder zeigt, was du am Pult drückst, was im Display erscheint und was du einstellst.</p><div class="knoepfe">${z ? `<a href="#${z.adr}">Weiter bei: ${z.x.t}</a>` : `<a href="#${FLACH[0].adr}">Mit Kapitel 1 anfangen</a>`}</div><ul class="kacheln">${KAPITEL.map(k => `<li><a href="#${k.id}/${k.ab[0].id}/1"><b>${k.nr ? k.nr + '. ' : ''}${k.titel}</b><span>${k.info}</span></a></li>`).join('')}</ul><p class="leise">Inoffizielle Doku. Bedienfeld und Menüs sind nach der <a href="${PDF}" target="_blank" rel="noopener">Bedienungsanleitung LS9-16/32</a> nachgezeichnet, die Texte sind eigene Formulierungen. Details können am Gerät und je nach Firmware abweichen.</p>`;
 }
 function zeige(n, fokus) {
   pos = n; t0 = jetztT; letzter = ''; const f = FLACH[n];
@@ -75,7 +78,7 @@ function zeige(n, fokus) {
     $('pfad').textContent = `${pf} · ${ohne(f.a.t)} · Schritt ${f.i + 1} von ${f.n}`; $('titel').innerHTML = x.t;
     $('figPult').hidden = !x.k.length; $('figSchirm').hidden = !x.v; $('schirmTitel').textContent = x.sch ? 'Schaubild' : 'Display'; $('schirmInfo').hidden = !!x.sch; $('schirm').classList.toggle('schema', !!x.sch);
     feldSetzen('tun', 'tunT', x.tun); feldSetzen('sehen', 'sehenT', x.sehen); $('sehenT').textContent = x.sch ? 'Erklärung' : x.v ? 'Im Display' : 'Wofür'; feldSetzen('setz', 'setzT', x.setz); feldSetzen('warn', null, x.warn); feldSetzen('tipp', null, x.tipp);
-    const s = x.s || f.a.seite || f.k.s; $('quelle').innerHTML = s ? `Original: <a href="${PDF}#page=${parseInt(s, 10)}" target="_blank" rel="noopener">Bedienungsanleitung S. ${s}</a>` : '';
+    const s = x.s || f.a.seite || f.k.s; $('quelle').innerHTML = s ? `Im Handbuch: Seite ${seiten(s)} · ${extern(PDF, 'ganzes PDF bei Yamaha')}` : '';
     $('abTitel').innerHTML = f.a.t; $('schritte').innerHTML = f.a.s.map((q, i) => `<li><a href="#${f.k.id}/${f.a.id}/${i + 1}" ${i === f.i ? 'aria-current="step"' : ''}>${q.t}</a></li>`).join('');
     beschriften({ ...(f.a.p || {}), ...(x.p || {}) });
   }

@@ -49,6 +49,7 @@ figcaption button{min-height:32px;font-size:13px;padding:0 10px}
 dl{margin:4px 0 0}dt{font-weight:600;color:var(--akzent);margin-top:10px}dd{margin:0;max-width:65ch}
 .warn,.tipp{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--karte);max-width:65ch}.warn{border:1px solid var(--rot)}.tipp{border:1px solid var(--linie)}
 .leise{color:var(--leise);font-size:14px}
+#quelle{font-size:16px}#quelle a{display:inline-block;padding:10px 6px;margin:0 -2px}
 #schritte{margin:0;padding-left:28px}#schritte a{display:inline-block;padding:5px 0;color:var(--text);text-decoration:none}#schritte a:hover{text-decoration:underline}#schritte a[aria-current]{color:var(--akzent);font-weight:600}
 #start .kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;padding:0;list-style:none}
 #start .kacheln a{display:block;height:100%;padding:12px 14px;background:var(--karte);border:1px solid var(--linie);border-radius:10px;color:var(--text);text-decoration:none}#start .kacheln a:hover{border-color:var(--akzent)}

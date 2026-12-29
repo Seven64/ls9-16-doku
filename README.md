@@ -46,7 +46,8 @@ Prüfen nach Änderungen: `pip install playwright && playwright install chromium
 
 ## Grenzen
 
-- Die Menüs sind nach den Abbildungen der [Bedienungsanleitung LS9-16/32](https://ch.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf) nachgezeichnet, nicht am Gerät abfotografiert. Details können je nach Firmware abweichen.
+- Die Menüs sind nach den Abbildungen der [Bedienungsanleitung LS9-16/32](https://data.yamaha.com/files/download/other_assets/7/335777/ls9_de_om_j0.pdf) nachgezeichnet, nicht am Gerät abfotografiert. Details können je nach Firmware abweichen.
+- Die Seitenlinks bei jedem Schritt öffnen die Handbuchseite bei [ManualsLib](https://www.manualslib.de/manual/11741/Yamaha-Ls9-16.html) in einem neuen Tab. Das PDF selbst gehört Yamaha und liegt deshalb nicht in diesem Repository.
 - Nichts davon wurde an einem echten Pult getestet.
 - Wo das Handbuch ein Fenster nicht zeigt, steht das beim Schritt dabei, zum Beispiel beim SEND-Fenster des STEREO-Kanals.
 - Die langen Tabellen aus dem Anhang (Presets, Effektparameter, NRPN, MIDI-Format) sind nicht enthalten.
