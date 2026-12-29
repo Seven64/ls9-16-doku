@@ -42,6 +42,8 @@ st('Gain aufdrehen', ['ha'], nachher => view({ gain: nachher ? .8 : .5 }),
    'Am Regler [HA GAIN] drehen.', 'Der Regler im Feld HA dreht sich mit.', { s: '48' })
 ```
 
+Vor jedem Commit `python3 tools/version.py` ausführen. Das hängt an CSS und JS eine Prüfsumme an, damit Browser keine alten Dateien zeigen.
+
 Prüfen nach Änderungen: `pip install playwright && playwright install chromium && python3 tools/pruefen.py`
 
 ## Grenzen
